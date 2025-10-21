@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receita - Ecocr♻️ft</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+    </style>
+    <!-- Favicon do site -->
+    <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="header">
+        <header>
+            <h1>Ecocr♻️ft</h1>
+        </header>
+    </div>
+
+    <section class="receita-detalhe">
+        <h2 id="titulo-receita">Carregando receita...</h2>
+        <img id="imagem-receita" alt="Imagem da receita">
+        <p><strong>Materiais necessários:</strong></p>
+        <ul id="materiais-receita"></ul>
+        <p><strong>Passo a passo:</strong></p>
+        <ol id="passos-receita"></ol>
+        <p id="tempo-receita"></p>
+        <p id="dificuldade-receita"></p>
+
+        <button id="voltar">⬅️ Voltar à página inicial</button>
+    </section>
+    <div class="footer">
+        <footer>
+            Uniube - Entec 2025 | <a href="info.html">Participantes</a>
+        </footer>
+    </div>
+
+    <script>
+    async function carregarReceita() {
+        const params = new URLSearchParams(window.location.search);
+        const titulo = params.get("titulo");
+
+        if (!titulo) {
+            document.getElementById("titulo-receita").textContent = "Nenhuma receita selecionada 😢";
+            esconderSecoesReceita();
+            return;
+        }
+
+        try {
+            const response = await fetch("receitas.json");
+            const receitas = await response.json();
+
+            const receita = receitas.find(r => r.titulo === decodeURIComponent(titulo));
+
+            if (!receita) {
+                document.getElementById("titulo-receita").textContent = "Receita não encontrada 😢";
+                esconderSecoesReceita();
+                return;
+            }
+
+            // Preenche os dados da receita (receita encontrada)
+            document.getElementById("titulo-receita").textContent = receita.titulo;
+            
+            const imgElement = document.getElementById("imagem-receita");
+            imgElement.src = receita.imagem;
+            imgElement.alt = receita.titulo;
+            imgElement.onerror = function() {
+                this.src = 'https://images.icon-icons.com/3252/PNG/512/emoji_sad_slight_regular_icon_205303.png';
+            };
+
+            const listaMateriais = document.getElementById("materiais-receita");
+            listaMateriais.innerHTML = "";
+            receita.materiais.forEach(m => {
+                const li = document.createElement("li");
+                li.textContent = m;
+                listaMateriais.appendChild(li);
+            });
+
+            const listaPassos = document.getElementById("passos-receita");
+            listaPassos.innerHTML = "";
+            receita.passos.forEach(p => {
+                const li = document.createElement("li");
+                li.textContent = p;
+                listaPassos.appendChild(li);
+            });
+
+            document.getElementById("tempo-receita").textContent = `⏱️ Tempo médio: ${receita.tempo}`;
+            document.getElementById("dificuldade-receita").textContent = `📊 Dificuldade: ${receita.dificuldade}`;
+
+        } catch (error) {
+            console.error("Erro ao carregar receita:", error);
+            document.getElementById("titulo-receita").textContent = "Erro ao carregar a receita.";
+            esconderSecoesReceita();
+        }
+    }
+
+    // FUNÇÃO PARA ESCONDER AS SEÇÕES QUANDO NÃO HÁ RECEITA
+    function esconderSecoesReceita() {
+        // Esconde os títulos e listas de materiais e passos
+        const elementosParaEsconder = [
+            document.querySelector('.receita-detalhe strong:nth-of-type(1)'), // "Materiais necessários"
+            document.getElementById('materiais-receita'),
+            document.querySelector('.receita-detalhe strong:nth-of-type(2)'), // "Passo a passo"
+            document.getElementById('passos-receita'),
+            document.getElementById('tempo-receita'),
+            document.getElementById('dificuldade-receita')
+        ];
+        
+        elementosParaEsconder.forEach(elemento => {
+            if (elemento) elemento.style.display = 'none';
+        });
+        
+        // Ajusta a imagem para a de "não encontrado"
+        const imgElement = document.getElementById("imagem-receita");
+        imgElement.src = 'https://images.icon-icons.com/3252/PNG/512/emoji_sad_slight_regular_icon_205303.png';
+        imgElement.alt = 'Receita não encontrada';
+    }
+
+    document.getElementById("voltar").addEventListener("click", () => {
+        window.location.href = "index.html";
+    });
+
+    carregarReceita();
+    </script>
+</body>
+</html>

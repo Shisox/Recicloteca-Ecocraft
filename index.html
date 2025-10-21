@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecocr♻️ft</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+    </style>
+    <!-- Favicon do site -->
+    <link rel="shortcut icon" href="imagens/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="header">
+        <header>
+            <h1>Ecocr♻️ft</h1>
+        </header>
+    </div>
+
+    <!-- Seletor de materiais -->
+    <section class="seletor-materiais">
+        <h2>Escolha até 3 materiais:</h2>
+        <div class="materiais-dropdowns">
+            <select id="material1">
+                <option value="">Selecione um material</option>
+            </select>
+            <select id="material2">
+                <option value="">Selecione um material</option>
+            </select>
+            <select id="material3">
+                <option value="">Selecione um material</option>
+            </select>
+        </div>
+        <div class="botoes-seletor">
+            <button id="buscarReceita">Procurar receita</button>
+            <button id="limparSelecao">Limpar</button>
+        </div>
+        <p class="dica">Dica: deixe campos sem seleção se tiver menos de 3 materiais.</p>
+    </section>
+
+    <!-- Sugestões de Receitas -->
+    <section class="sugestoes-receitas">
+        <h2>Sugestões</h2>
+        <div class="receitas-grid">
+            <div class="receita-card" data-receita="Vaso de Garrafa PET">
+                <img src="https://tuacasa.uol.com.br/wp-content/uploads/2020/04/vaso-de-garrafa-pet-24-730x913.jpg" alt="Vaso de Garrafa PET">
+                <p>Vaso de Garrafa PET</p>
+            </div>
+            <div class="receita-card" data-receita="Sininho de vento com latas">
+                <img src="https://mundolatas.com/wp-content/uploads/Campanasviento-550x675.jpg" alt="Sininho de vento com latas">
+                <p>Sininho de vento com latas</p>
+            </div>
+            <div class="receita-card" data-receita="Quadro decorativo com decoupage de jornal">
+                <img src="https://texpapel.cdn.magazord.com.br/img/2023/02/produto/3031/5063.jpg?ims=600x600" alt="Quadro decorativo com decoupage">
+                <p>Quadro decorativo com decoupage</p>
+            </div>
+            <div class="receita-card" data-receita="Mini-horta em embalagens reutilizadas">
+                <img src="https://www.petz.com.br/blog/wp-content/uploads/2021/04/horta-caseira-final.jpg" alt="Mini-horta em embalagens">
+                <p>Mini-horta em embalagens</p>
+            </div>
+        </div>
+    </section>
+    <div class="footer">
+        <footer>
+            Uniube - Entec 2025 | <a href="info.html">Participantes</a>
+        </footer>
+    </div>
+
+    <!-- Script externo -->
+    <script src="js/main.js"></script>
+</body>
+</html>
