@@ -79,7 +79,7 @@
     "dificuldade": "Médio"
   },
   {
-    "materiais": ["garrafa vidro"],
+    "materiais": ["garrafa de vidro"],
     "titulo": "Vaso de Vidro Decorativo",
     "descricao": "Vidro reaproveitado como vaso e peça decorativa.",
     "imagem": "https://img.elo7.com.br/product/zoom/193A984/vaso-de-vidro-garrafinha-home-garrafinha-com-juta.jpg",
@@ -163,7 +163,7 @@
     "dificuldade": "Fácil"
   },
   {
-    "materiais": ["garrafa vidro","rolha de cortiça"],
+    "materiais": ["garrafa de vidro","rolha de cortiça"],
     "titulo": "Mini-luminária de garrafa",
     "descricao": "Luminária decorativa feita com garrafa de vidro e rolha.",
     "imagem": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS196B5RdFQGQwwv1UmMh2CfMOHNaNQjSXVnA&s",
@@ -262,7 +262,7 @@
     "dificuldade": "Médio"
   },
   {
-    "materiais": ["caixa tetra pak","garrafa vidro","rolha de cortiça"],
+    "materiais": ["caixa tetra pak","garrafa de vidro","rolha de cortiça"],
     "titulo": "Mini-horta em embalagens reutilizadas",
     "descricao": "Pequenos vasos e ecossistema para ervas usando embalagens e garrafas recicladas.",
     "imagem": "https://www.petz.com.br/blog/wp-content/uploads/2021/04/horta-caseira-final.jpg",
